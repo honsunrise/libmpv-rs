@@ -1,0 +1,19 @@
+{
+  "name": "nsh-mpv-media-studio-example",
+  "id": "dev.nsh.mpv.example.media-studio",
+  "version": "1.0.0",
+  "build": 1,
+  "capabilities": {
+    "windows": true,
+    "application": true,
+    "fs": {
+      "read": ["${pluginDir}", "${dataDir}"],
+      "write": ["${dataDir}"]
+    }
+  },
+  "dependencies": {
+    "nsh-mpv": {
+      "path": "../.."
+    }
+  }
+}

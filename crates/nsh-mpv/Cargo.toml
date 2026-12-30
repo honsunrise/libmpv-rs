@@ -1,0 +1,46 @@
+[package]
+name = "nsh-mpv"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Dynamic libmpv playback engine, pure-Rust media metadata/cover inspector, and SRT/WebVTT/ASS subtitle toolkit for Native Shell"
+homepage = "https://github.com/honsunrise/libmpv-rs"
+repository = "https://github.com/honsunrise/libmpv-rs"
+keywords = ["nsh", "nshm", "mpv", "media", "subtitles"]
+categories = ["multimedia::audio", "multimedia::video"]
+readme = "../../README.md"
+include = [
+  "/src/**",
+  "/tests/**",
+  "/examples/media-studio/*.ts",
+  "/examples/media-studio/*.tsx",
+  "/examples/media-studio/*.json",
+  "/LICENSE-APACHE",
+  "/Cargo.toml",
+  "/nsh.json",
+]
+
+[features]
+default = ["nsh"]
+nsh = ["dep:nsh-core", "libmpv-rs/nsh"]
+
+[dependencies]
+libmpv-rs = { version = "=0.1.0", path = "../..", default-features = false }
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+url = "2"
+
+[dev-dependencies]
+lofty = "0.26"
+serde_json = "1"
+tempfile = "3"
+
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dev-dependencies]
+nsh-core = { version = "0.11.1", features = ["declarations"] }
+nsh-engine = { version = "0.11.1", default-features = false }
+nsh-testing = { version = "0.11.1", features = ["bundle"] }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
